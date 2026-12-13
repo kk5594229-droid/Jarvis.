@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS Gujarati</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:#020817;color:#00eaff;
+ font-family:Arial,sans-serif;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:20px;
+}
+.app{width:100%;max-width:430px}
+h1{font-size:38px;letter-spacing:8px;text-shadow:0 0 18px #00eaff}
+p{color:#9defff}
+.circle{
+ width:190px;height:190px;border:3px solid #00eaff;
+ border-radius:50%;margin:35px auto;display:flex;
+ align-items:center;justify-content:center;
+ box-shadow:0 0 20px #00eaff,inset 0 0 25px #00eaff;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff,inset 0 0 40px #00eaff}}
+button{
+ background:transparent;border:1px solid #00eaff;color:#00eaff;
+ padding:14px 20px;border-radius:25px;margin:8px;
+ font-size:16px;box-shadow:0 0 12px #00eaff;
+}
+#answer{
+ margin-top:25px;padding:18px;border:1px solid #00eaff;
+ border-radius:15px;min-height:65px;color:white;
+}
+input{
+ width:90%;padding:14px;border-radius:20px;
+ border:1px solid #00eaff;background:#07152b;color:white;
+ font-size:16px;margin-top:15px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>J.A.R.V.I.S</h1>
+<p>ગુજરાતી AI આસિસ્ટન્ટ</p>
+<div class="circle">
+ <div>
+  <div style="font-size:48px">◉</div>
+  <div>ONLINE</div>
+ </div>
+</div>
+
+<button onclick="listen()">🎙️ બોલો JARVIS</button>
+<br>
+<input id="question" placeholder="અહીં તમારો પ્રશ્ન લખો">
+<br>
+<button onclick="ask()">મોકલો</button>
+<button onclick="window.open('https://chatgpt.com','_blank')">AI Chat ખોલો</button>
+<div id="answer">નમસ્તે! હું તમારો JARVIS છું. 😊</div>
+</div>
+
+<script>
+function speak(text){
+ document.getElementById("answer").innerText=text;
+ let speech=new SpeechSynthesisUtterance(text);
+ speech.lang="gu-IN";
+ speech.rate=0.9;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(speech);
+}
+
+function ask(){
+ let q=document.getElementById("question").value.toLowerCase();
+ if(!q)return;
+ let a="માફ કરશો, આ કામ માટે મને હજુ વધુ AI ક્ષમતાની જરૂર છે.";
+ if(q.includes("નમસ્તે")||q.includes("હેલો"))
+  a="નમસ્તે સાહેબ! હું તમારી મદદ માટે તૈયાર છું.";
+ else if(q.includes("સમય")||q.includes("ટાઈમ"))
+  a="હાલનો સમય "+new Date().toLocaleTimeString("gu-IN");
+ else if(q.includes("તારીખ"))
+  a="આજની તારીખ "+new Date().toLocaleDateString("gu-IN");
+ else if(q.includes("નામ"))
+  a="મારું નામ JARVIS છે. હું તમારો ગુજરાતી આસિસ્ટન્ટ છું.";
+ else if(q.includes("ગૂગલ"))
+  {window.open("https://www.google.com","_blank");a="ગૂગલ ખોલી રહ્યો છું.";}
+ else if(q.includes("યુટ્યુબ"))
+  {window.open("https://www.youtube.com","_blank");a="યુટ્યુબ ખોલી રહ્યો છું.";}
+ speak(a);
+}
+
+function listen(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  speak("તમારા બ્રાઉઝરમાં વોઇસ સુવિધા ઉપલબ્ધ નથી. Chrome માં ખોલીને પ્રયત્ન કરો.");
+  return;
+ }
+ const r=new Recognition();
+ r.lang="gu-IN";
+ r.onresult=function(e){
+  document.getElementById("question").value=e.results[0][0].transcript;
+  ask();
+ };
+ r.onerror=function(){speak("માઇક્રોફોન ચાલુ કરો અને ફરી પ્રયત્ન કરો.");};
+ r.start();
+}
+</script>
+</body>
+</html>
